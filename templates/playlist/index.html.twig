@@ -1,42 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Playlist index{% endblock %}
+{% block title %}Playlists{% endblock %}
 
 {% block body %}
-    <h1>Playlist index</h1>
+<h1>Playlists</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>IsPublic</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for playlist in playlists %}
-            <tr>
-                <td>{{ playlist.id }}</td>
-                <td>{{ playlist.title }}</td>
-                <td>{{ playlist.description }}</td>
-                <td>{{ playlist.isPublic ? 'Yes' : 'No' }}</td>
-                <td>
-                    <a href="{{ path('app_playlist_show', {'id': playlist.id}) }}">show</a>
-                    {% if is_granted('PLAYLIST_EDIT', playlist) %}
-                        <a href="{{ path('app_playlist_edit', {'id': playlist.id}) }}">edit</a>
-                    {% endif %}
+<table class="retro-table">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Titre</th>
+        <th>Description</th>
+        <th>Public</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for playlist in playlists %}
+        <tr>
+            <td>{{ playlist.id }}</td>
+            <td>{{ playlist.title }}</td>
+            <td>{{ playlist.description }}</td>
+            <td>
+                {% if playlist.isPublic %}
+                    <span class="retro-chip">YES</span>
+                {% else %}
+                    <span class="retro-chip">NO</span>
+                {% endif %}
+            </td>
+            <td style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="retro-btn" href="{{ path('app_playlist_show', {'id': playlist.id}) }}">show</a>
 
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+                {% if is_granted('PLAYLIST_EDIT', playlist) %}
+                    <a class="retro-btn" href="{{ path('app_playlist_edit', {'id': playlist.id}) }}">edit</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5">no records found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
 
-    <a href="{{ path('app_playlist_new') }}">Create new</a>
+<div style="margin-top:14px;">
+    <a class="retro-btn" href="{{ path('app_playlist_new') }}">Create new</a>
+</div>
 {% endblock %}

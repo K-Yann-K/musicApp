@@ -32,9 +32,41 @@ Des fixtures PHP ont été mises en place avec Faker :
 
 Création d’un ADMIN
 
+👑 Administrateur
+
+Email : admin@example.com
+
+Mot de passe : admin
+
+Rôle : ADMIN
+
+Accès : administration + gestion des demandes de débannissement
+
 Création de plusieurs USER
 
+👤 Utilisateur classique
+
+Email : user1@example.com
+
+Mot de passe : user
+
+Rôle : USER
+
+Accès : playlists, artistes, albums, commentaires, profil
+
+(Les utilisateurs user2@example.com à user20@example.com existent également avec le même mot de passe)
+
 Création d’un USER BANNED
+
+🚫 Utilisateur banni
+
+Email : BigFlo@example.com
+
+Mot de passe : banned
+
+Rôle : BANNED
+
+Accès : page de demande de débannissement uniquement
 
 Génération automatique :
 

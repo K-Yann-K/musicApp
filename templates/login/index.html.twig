@@ -6,12 +6,12 @@
 <h1>Connexion</h1>
 
 {% if error %}
-    <div style="padding:10px; background:#ffe1e1; border:1px solid #ffb3b3; margin-bottom:12px;">
+    <div class="retro-alert retro-alert-danger">
         {{ error.messageKey|trans(error.messageData, 'security') }}
     </div>
 {% endif %}
 
-<form method="post" action="{{ path('app_login') }}" style="display:grid; gap:10px; max-width:360px;">
+<form method="post" action="{{ path('app_login') }}" class="retro-form">
     <label for="email">Email</label>
     <input
         type="email"
@@ -20,6 +20,7 @@
         value="{{ last_username }}"
         autocomplete="email"
         required
+        placeholder="user@example.com"
     >
 
     <label for="password">Mot de passe</label>
@@ -29,6 +30,7 @@
         name="password"
         autocomplete="current-password"
         required
+        placeholder="********"
     >
 
     <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">

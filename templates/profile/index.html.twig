@@ -5,6 +5,8 @@
 {% block body %}
 <h1>Mon profil</h1>
 
-<p>{{ app.user.firstName }} {{ app.user.lastName }}</p>
-<p>{{ app.user.email }}</p>
+<div class="retro-alert retro-alert-ok">
+    <div><strong>{{ app.user.firstName }} {{ app.user.lastName }}</strong></div>
+    <div style="margin-top:6px;">{{ app.user.email }}</div>
+</div>
 {% endblock %}

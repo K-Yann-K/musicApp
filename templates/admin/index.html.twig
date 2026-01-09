@@ -4,7 +4,20 @@
 
 {% block body %}
 <h1>Admin</h1>
-<p>Zone réservée à l'administration.
-    t'es un boss t'as accès à des choses que les autres n'ont pas
-</p>
+
+<div class="retro-alert retro-alert-warn">
+    <p style="margin:0;">
+        Zone réservée à l'administration.<br>
+        <span style="color:rgba(233,242,255,.85);">
+            T'es un boss : t'as accès à des choses que les autres n'ont pas 
+        </span>
+    </p>
+</div>
+
+<div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+    <a class="retro-btn" href="{{ path('admin_deban') }}">Demandes débannissement</a>
+    <a class="retro-btn" href="{{ path('app_artiste_index') }}">Artistes</a>
+    <a class="retro-btn" href="{{ path('app_album_index') }}">Albums</a>
+    <a class="retro-btn" href="{{ path('app_playlist_index') }}">Playlists</a>
+</div>
 {% endblock %}

@@ -1,0 +1,252 @@
+/* public/styles/retro.css */
+
+/* ---- Base retro 2000s ---- */
+:root{
+  --bg1:#0b1630;
+  --bg2:#2b1b50;
+  --panel:#0f1a33;
+  --panel2:#122047;
+  --text:#e9f2ff;
+  --muted:#b8c9ff;
+  --link:#7ffcff;
+  --link2:#ff7fd7;
+  --danger:#ff6b6b;
+  --ok:#42ff9f;
+  --warn:#ffe66d;
+
+  --borderLight:#b7c6ff;
+  --borderDark:#060b18;
+
+  --shadow: 0 10px 0 rgba(0,0,0,.35);
+}
+
+/* Pixel-ish font (fallback if you don't want webfont) */
+*{ box-sizing:border-box; }
+html, body { height:100%; }
+
+body{
+  margin:0;
+  color:var(--text);
+  font-family: "Trebuchet MS", Verdana, Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,.12), transparent 40%),
+    radial-gradient(circle at 80% 25%, rgba(255,0,200,.12), transparent 45%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+
+/* scanlines */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.03),
+    rgba(255,255,255,.03) 1px,
+    rgba(0,0,0,.06) 2px,
+    rgba(0,0,0,.06) 3px
+  );
+  mix-blend-mode: overlay;
+  opacity:.35;
+}
+
+/* container */
+.retro-shell{
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 14px;
+}
+
+/* oldschool window/panel */
+.retro-window{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.10)), var(--panel);
+  border: 2px solid var(--borderDark);
+  outline: 2px solid var(--borderLight);
+  box-shadow: var(--shadow);
+}
+
+/* title bar like old Windows/Winamp vibes */
+.retro-titlebar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 10px 12px;
+  background: linear-gradient(90deg, #3e7bff, #a23bff 55%, #ff3bb8);
+  border-bottom: 2px solid var(--borderDark);
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+
+.retro-titlebar .logo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(0,0,0,.6);
+  outline: 2px solid rgba(255,255,255,.45);
+  background: rgba(255,255,255,.12);
+  font-weight:900;
+}
+
+.retro-titlebar .title{
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.retro-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.12)), var(--panel2);
+  border-bottom: 2px solid var(--borderDark);
+}
+
+.retro-right{
+  margin-left:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+/* Links / buttons */
+a{
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover{ text-decoration: underline; color: var(--link2); }
+
+.retro-btn, button, input[type="submit"]{
+  cursor:pointer;
+  font: inherit;
+  color: #061024;
+  font-weight: 800;
+  letter-spacing:.2px;
+  padding: 8px 12px;
+  border: 2px solid var(--borderDark);
+  outline: 2px solid rgba(255,255,255,.40);
+  background: linear-gradient(180deg, #ffffff, #9dd7ff 45%, #48a7ff);
+  box-shadow: 0 5px 0 rgba(0,0,0,.35);
+  text-transform: uppercase;
+}
+
+.retro-btn:hover, button:hover, input[type="submit"]:hover{
+  filter: brightness(1.05) saturate(1.1);
+}
+
+.retro-btn:active, button:active, input[type="submit"]:active{
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0,0,0,.35);
+}
+
+.retro-btn-danger{
+  background: linear-gradient(180deg, #fff, #ffc2c2 45%, #ff6b6b);
+}
+
+.retro-chip{
+  padding: 6px 10px;
+  border: 2px solid var(--borderDark);
+  outline: 2px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.10);
+  color: var(--text);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Main content */
+.retro-content{
+  padding: 16px 14px;
+}
+
+h1, h2{
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+
+p{ color: var(--muted); }
+
+/* Forms */
+.retro-form{
+  display:grid;
+  gap:10px;
+  max-width: 520px;
+  padding: 12px;
+  border: 2px dashed rgba(255,255,255,.35);
+  background: rgba(0,0,0,.20);
+}
+
+label{
+  font-weight:800;
+  text-transform: uppercase;
+  letter-spacing:.4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select{
+  width:100%;
+  padding: 10px 10px;
+  border: 2px solid var(--borderDark);
+  outline: 2px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.10);
+  color: var(--text);
+}
+
+input::placeholder, textarea::placeholder{ color: rgba(233,242,255,.65); }
+
+.retro-alert{
+  padding: 12px;
+  border: 2px solid var(--borderDark);
+  outline: 2px solid rgba(255,255,255,.35);
+  margin: 12px 0;
+  background: rgba(255,255,255,.08);
+}
+
+.retro-alert-danger{ border-color: #3a0000; outline-color: rgba(255,107,107,.55); background: rgba(255,107,107,.15); }
+.retro-alert-ok{ border-color: #003a1f; outline-color: rgba(66,255,159,.55); background: rgba(66,255,159,.12); }
+.retro-alert-warn{ border-color: #3a2f00; outline-color: rgba(255,230,109,.60); background: rgba(255,230,109,.12); }
+
+/* Tables */
+.retro-table{
+  width:100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow:hidden;
+  border: 2px solid var(--borderDark);
+  outline: 2px solid rgba(255,255,255,.35);
+  background: rgba(0,0,0,.20);
+}
+
+.retro-table th, .retro-table td{
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.retro-table th{
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.25));
+}
+
+.retro-table tr:hover td{
+  background: rgba(127,252,255,.10);
+}
+
+/* footer-ish small text */
+.retro-foot{
+  padding: 10px 12px;
+  border-top: 2px solid var(--borderDark);
+  background: rgba(0,0,0,.18);
+  color: rgba(233,242,255,.65);
+  font-size: 12px;
+  display:flex;
+  justify-content: space-between;
+  gap:10px;
+}

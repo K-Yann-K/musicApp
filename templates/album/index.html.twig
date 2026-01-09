@@ -1,44 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Album index{% endblock %}
+{% block title %}Albums{% endblock %}
 
 {% block body %}
-    <h1>Album index</h1>
+<h1>Albums</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Title</th>
-                <th>ReleaseDate</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for album in albums %}
-            <tr>
-                <td>{{ album.id }}</td>
-                <td>{{ album.title }}</td>
-                <td>{{ album.releaseDate ? album.releaseDate|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_album_show', {'id': album.id}) }}">show</a>
-                    {% if is_granted('ALBUM_EDIT', album) %}
-                        <a href="{{ path('app_album_edit', {'id': album.id}) }}">edit</a>
-                    {% endif %}
+<table class="retro-table">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Titre</th>
+        <th>Date de sortie</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for album in albums %}
+        <tr>
+            <td>{{ album.id }}</td>
+            <td>{{ album.title }}</td>
+            <td>{{ album.releaseDate ? album.releaseDate|date('d/m/Y') : '' }}</td>
+            <td style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="retro-btn" href="{{ path('app_album_show', {'id': album.id}) }}">show</a>
 
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+                {% if is_granted('ALBUM_EDIT', album) %}
+                    <a class="retro-btn" href="{{ path('app_album_edit', {'id': album.id}) }}">edit</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="4">no records found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
 
-    {% if app.user and app.user.artiste %}
-        <a href="{{ path('app_album_new') }}">Create new</a>
-    {% endif %}
-
-
+{% if app.user and app.user.artiste %}
+    <div style="margin-top:14px;">
+        <a class="retro-btn" href="{{ path('app_album_new') }}">Create new</a>
+    </div>
+{% else %}
+    <div class="retro-alert" style="margin-top:14px;">
+        <p style="margin:0;">
+            💡 Pour créer un album, tu dois avoir un profil artiste.
+        </p>
+    </div>
+{% endif %}
 {% endblock %}
