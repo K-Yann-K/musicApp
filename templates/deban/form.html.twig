@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande de débannissement{% endblock %}
+
+{% block body %}
+<h1>Demande de débannissement</h1>
+
+<p>
+Si tu veux être débanni, donne une musique honteuse que tu écoutes.
+<br>(Si c’est pas honteux, ça fonctionnera pas.)
+</p>
+
+{% for message in app.flashes('error') %}
+    <div style="padding:10px; background:#ffe1e1; border:1px solid #ffb3b3; margin-bottom:12px;">
+        {{ message }}
+    </div>
+{% endfor %}
+
+<form method="post" style="display:grid; gap:10px; max-width:520px;">
+    <input type="text" name="answer" required placeholder="Ex : Larusso – Tu m’oublieras">
+    <button type="submit">Envoyer</button>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<h1>Accueil MusicApp</h1>
+<p>Bienvenue sur ton application musique 🎵</p>
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('admin_deban') }}">Demandes débannissement</a>
+        {% endif %}
+
+    <div style="display:flex; gap:12px; margin-top:20px;">
+        <a href="{{ path('app_playlist_index') }}">Voir les playlists</a>
+        <a href="{{ path('app_artiste_index') }}">Voir les artistes</a>
+        <a href="{{ path('app_album_index') }}">Voir les albums</a>
+    </div>
+{% endblock %}

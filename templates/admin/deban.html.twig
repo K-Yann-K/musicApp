@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demandes de débannissement{% endblock %}
+
+{% block body %}
+<h1>Demandes de débannissement</h1>
+
+{% if demandes is empty %}
+    <p>Aucune demande en attente.</p>
+{% else %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Réponse</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for d in demandes %}
+        <tr>
+            <td>{{ d.email }}</td>
+            <td>{{ d.response }}</td>
+            <td>{{ d.createdAt|date('d/m/Y H:i') }}</td>
+            <td style="display:flex; gap:8px;">
+                <form method="post" action="{{ path('admin_deban_accept', {id: d.id}) }}">
+                    <button type="submit">Oui</button>
+                </form>
+
+                <form method="post" action="{{ path('admin_deban_reject', {id: d.id}) }}">
+                    <button type="submit">Non</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}
